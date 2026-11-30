@@ -181,7 +181,7 @@ This is Kevin Wu's worked example for Group 7. The R code was generated and
 revised with GitHub Copilot Agent, with AI-assisted operation, review, and
 independent validation.
 
-The case follows the group's [five preset prompts](../../scripts/agentic-workflow-instructions.Rmd).
+The case follows the group's [five preset prompts](../../../agentic-workflow-instructions.Rmd).
 The [actual prompts used](workflow/actual-prompts.txt) preserve the additional
 implementation decisions and the two follow-up messages.
 
