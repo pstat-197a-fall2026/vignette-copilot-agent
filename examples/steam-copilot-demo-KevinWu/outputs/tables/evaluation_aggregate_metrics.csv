@@ -1,0 +1,4 @@
+"model","users_evaluated","mean_recall_at_10","mean_ndcg_at_10","unique_recommended_games","training_catalog_games","catalog_coverage","users_with_short_list","total_recommendations"
+"item_item_single_seed",300,0.166418116741646,0.111031421136843,909,3572,0.25447928331467,7,2939
+"user_item",300,0.181469557437726,0.175841244987612,512,3572,0.143337066069429,93,2426
+"popularity",300,0.221574562911401,0.176553331538562,30,3572,0.0083986562150056,0,3000

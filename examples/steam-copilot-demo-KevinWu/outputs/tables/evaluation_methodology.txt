@@ -1,0 +1,15 @@
+Steam collaborative-filtering evaluation
+
+This is a random historical-interaction holdout, not a temporal split and not a future-prediction evaluation.
+The split unit is an aggregated user-game play interaction from the prepared data.
+Seed: 42. A random sample of up to 300 users with at least 5 observed games was evaluated.
+For each sampled user, round(20% of observed games) were held out, with at least 2 games retained for training.
+All held-out interactions for sampled users were removed before constructing the training matrix; unsampled users remain in training.
+Common evaluation cohort: 300 users. Users without a retained game supported by at least 2 training users, or without any positively similar training user, are excluded from all three methods.
+The item-item task is explicitly single-seed retrieval: one eligible game is sampled from each user's retained games using training-only item support. The evaluation requests the full supported cosine ranking, removes all retained games, then takes the first 10 remaining games. This preserves the public API's top_n = 10 default and does not change the similarity/support method. Original pre-filter retrieval ranks are saved separately.
+The user-item model uses its fixed default of K = 20 positive-cosine neighbors. The popularity baseline ranks games by the number of distinct training users who played them.
+All models and the baseline use the same evaluated users and exclude the same retained games from recommendation candidates. Similarities, item supports, neighbor profiles, and popularity counts are computed only from training interactions.
+Held-out interactions absent from the training catalog: 27 pairs across 26 distinct games. These remain in every user's Recall@10 and NDCG@10 denominator, but cannot be recommended by a training-catalog model.
+Recall@10 is the fraction of all held-out games retrieved in the returned list. NDCG@10 uses binary relevance and an ideal ranking formed from all held-out games, including games absent from the training catalog.
+Catalog coverage is the number of distinct games recommended across the evaluation cohort divided by the number of games in the training catalog. Short-list counts report users with fewer than 10 returned recommendations.
+Model defaults were not tuned using held-out outcomes.

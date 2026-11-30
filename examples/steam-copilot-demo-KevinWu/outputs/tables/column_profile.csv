@@ -1,0 +1,6 @@
+"field","inferred_role","storage_type","non_missing_count","unique_non_missing_values","example_values"
+"user_id","User identifier (kept as character)","character",200000,12393,"151603712 | 187131847 | 59945701 | 53875128 | 234941318"
+"game_name","Game title","character",200000,5155,"The Elder Scrolls V Skyrim | Fallout 4 | Spore | Fallout New Vegas | Left 4 Dead 2"
+"behavior","Record type (purchase or play)","character",200000,2,"purchase | play"
+"value","Numeric value; playtime unit is undocumented","numeric",200000,1593,"1 | 273 | 87 | 14.9 | 12.1"
+"extra_field","Unexplained extra source field","character",200000,1,"0"

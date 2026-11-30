@@ -1,0 +1,172 @@
+Actual prompts used for Kevin Wu's Steam Copilot case
+
+The five group preset prompts are preserved in the first five messages. Messages 2–5 include additional implementation decisions; messages 6–7 are follow-up review and completion instructions.
+
+Source: the native Copilot chat export captured during the November 27 run.
+
+===== MESSAGE 1 =====
+
+# Prompt 1 - Project Overview, Planning
+
+I want to build a Steam game recommendation system using collaborative filtering and Steam playtime data.
+
+The project should implement two recommendation models:
+
+**1. Item-to-item collaborative filtering**
+
+Given a selected game, recommend other games that are similar based on the playtime patterns of users who play those games.
+
+**2. User-to-item collaborative filtering**
+
+Given a target user, identify other users with similar gaming preferences and recommend games they have played that the target user has not played.
+
+## Dataset
+
+The dataset is provided in the `data/` directory.
+
+First, inspect the dataset to understand its structure, variables, data types, and any potential data quality issues. Do not assume column names or formats.
+
+## Project requirements
+
+Both recommendation models should:
+
+- Use collaborative filtering rather than content-based recommendations.
+- Use Steam playtime data as implicit feedback.
+- Use appropriate similarity measures, such as cosine similarity.
+- Generate ranked recommendations.
+- Handle sparse data and insufficient interaction histories appropriately.
+
+The item-to-item model should accept a game as input and return the top 10 most similar games, excluding the selected game itself.
+
+The user-to-item model should accept a user ID as input, identify similar users, and recommend the top 10 games based on their playtime activity, excluding all games the target user has already played.
+
+## Expected deliverables
+
+1. Data exploration and preprocessing.
+2. A user-game interaction matrix.
+3. An item-to-item collaborative filtering model.
+4. A user-to-item collaborative filtering model.
+5. Evaluation of both recommendation models.
+6. Appropriate visualizations and interpretation of results.
+7. Reproducible code that runs from beginning to end.
+8. Documentation explaining the methodology and how to use the models.
+
+## Constraints
+
+- Use readable, well-commented code.
+- Explain the statistical and computational methods used.
+- Preserve the original dataset.
+- Organize files into appropriate directories.
+- Use relative file paths.
+- Do not fabricate results or assume information that is not present in the dataset.
+- Prioritize correctness, interpretability, and reproducibility.
+
+## Instructions
+
+Do not write or modify any code yet.
+
+First:
+1. Inspect the dataset.
+2. Summarize its structure and identify potential challenges.
+3. Explain how collaborative filtering can be applied to this dataset.
+4. Propose a detailed implementation plan for both models.
+5. Explain the evaluation methods you recommend.
+
+Identify any assumptions or questions that need clarification.
+
+Wait for my approval before implementing anything.
+
+===== MESSAGE 2 =====
+
+Plan approved. Implementation choices for this case: use R, sparse matrices with the Matrix package, log1p playtime, and maximum playtime when a user-game pair repeats. Treat user IDs as identifiers. Keep the code simple and readable. Keep all positive play interactions initially and document any later eligibility restrictions. Save annotated scripts under scripts/, processed artifacts under data/processed/, and figures/tables under outputs/. Preserve data/steam-200k.csv and use relative paths. Use seed 42 for any random sampling. Only implement the data preparation stage now.
+
+# Prompt 2 - Data Exploration, Processing, etc.
+
+Implement the data exploration and preparation stage based on the approved plan.
+
+Inspect the dataset and prepare it for the recommendation system. Address the data quality issues and preprocessing requirements identified during your investigation.
+
+Requirements:
+- Make the data preparation process reproducible.
+- Explain the purpose of each preprocessing step.
+- Preserve the information necessary for both recommendation objectives.
+- Document any assumptions or decisions made about the data.
+- Include appropriate checks to verify that the prepared data is usable.
+
+Do not implement either recommendation system yet.
+
+After implementation, summarize the changes, explain the resulting data structure, and run the relevant checks. Wait for review before proceeding.
+
+===== MESSAGE 3 =====
+
+Data preparation reviewed and approved. The documented whitespace normalization and maximum aggregation are accepted for this case. Continue using R and the saved prepared artifacts.
+
+# Prompt 3 - Item-to-Item Recommendation
+
+Implement the item-to-item recommendation system based on the approved plan.
+
+The system should accept a Steam game as input and return a ranked list of the top 10 recommended games.
+
+Requirements:
+- Follow the approach established in the approved plan.
+- Exclude the input game from its own recommendations.
+- Include relevant information that helps users understand the recommendations.
+- Handle invalid inputs and insufficient data appropriately.
+- Make the recommendation process reproducible.
+- Explain the implementation and the reasoning behind its design.
+
+Test the system using multiple input games and verify that it behaves as expected.
+
+Do not change the approved methodology without explaining why a change is necessary. If the approach needs to be reconsidered, explain the issue and wait for approval.
+
+===== MESSAGE 4 =====
+
+Item-to-item implementation reviewed and approved, including the documented two-shared-user support rule. Continue in R. Keep the user recommender small and readable, with only checks needed for input validity and recommendation correctness. Save reproducible example recommendation tables for both stages under outputs/tables/ so they can be used in the teaching vignette and slides. Document the scoring formula and neighbor count.
+
+# Prompt 4 - User-to-Item Recommendation System
+
+Implement the user-to-item recommendation system based on the approved plan.
+
+The system should accept a Steam user as input and return a ranked list of the top 10 games that the user has not played.
+
+Requirements:
+- Follow the approach established in the approved plan.
+- Do not recommend games the user has already played.
+- Include relevant information that helps users understand the recommendations.
+- Handle invalid inputs and insufficient data appropriately.
+- Make the recommendation process reproducible.
+- Explain the implementation and the reasoning behind its design.
+
+Test the system using multiple users and verify that it behaves as expected.
+
+Do not change the approved methodology without explaining why a change is necessary. If the approach needs to be reconsidered, explain the issue and wait for approval.
+
+===== MESSAGE 5 =====
+
+Both recommenders are reviewed and approved. Keep the fixed model defaults; do not tune on the test outcomes. For a manageable teaching evaluation, use seed 42 and randomly sample up to 300 users with at least 5 observed games. Hold out approximately 20% of each sampled user's games, retaining at least 2 training games. Other users may remain in training. Build similarities, supports and popularity strictly from training interactions. Keep held-out games absent from the training catalog in the recall denominator and report their count. Use identical evaluated users and candidate exclusions for the models and popularity baseline. For the item-to-item model, choose one seed game from retained history without looking at test games, exclude all retained games when scoring the retrieved list, and label this single-seed retrieval task clearly. Report Recall@10, NDCG@10, coverage and eligibility/short-list counts; do not describe random historical holdout as future prediction. Save split assignments, per-user metrics, recommendation lists, aggregate tables, figures and methodology notes. Keep implementation compact. Add scripts/run_all.R so a fresh Rscript process can reproduce preparation, examples and evaluation from the project root.
+
+# Prompt 5 - Evaluation
+
+Evaluate both recommendation systems using appropriate evaluation procedures.
+
+Determine how to evaluate the systems based on the dataset, project objectives, and approaches implemented.
+
+Requirements:
+- Explain the evaluation procedure and why it is appropriate.
+- Ensure that information used to evaluate recommendations was not improperly used during model development.
+- Report appropriate quantitative evaluation results.
+- Include a comparison against an appropriate baseline.
+- Discuss the strengths and limitations of each recommendation system.
+- Make the evaluation reproducible.
+
+Do not assume the systems are effective simply because they produce recommendations. Interpret the results critically and explain what they indicate about recommendation quality.
+
+If the current implementation has important limitations, identify them rather than making unsupported claims about its performance.
+
+===== MESSAGE 6 =====
+
+Review feedback before running the evaluation: in evaluate_recommenders.R, the item-item branch currently retrieves top_n=10 and only then removes retained-history games. This can shorten its list merely because known games occupied the first ten positions, whereas the user model and popularity baseline exclude known games before the cutoff. Please keep the same cosine/support method, but retrieve the supported ranking, exclude all retained games first, and then take head(..., 10). Preserve original retrieved ranks before renumbering. This makes the candidate exclusion order consistent across methods. Document this correction; do not change the split or tune parameters based on results.
+
+===== MESSAGE 7 =====
+
+The corrected implementation, end-to-end pipeline and independent artifact checks have passed, and I have independently recomputed the saved metrics and training-only popularity baseline. Preserve this verified version. Do not do a broad refactor or further repeated checks now. Finish with a concise final summary of the actual metrics, limitations, generated artifact paths and the run_all.R command. Any optional simplification can be listed as future work.

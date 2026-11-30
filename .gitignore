@@ -56,3 +56,6 @@ src/*.dll
 
 # log(s) from Rmd render
 agentic-workflow-instructions.Rmd
+
+# macOS Finder metadata
+.DS_Store
