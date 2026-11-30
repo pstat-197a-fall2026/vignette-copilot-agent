@@ -1,5 +1,4 @@
-# vignette-copilot-agent
-A one-sentence description at the very top before any (sub)headers (Ex: Vignette on implementing distribution-based clustering using cell type data; created as a class project for PSTAT197A in Fall 2025.)
+Vignette on implementing a data science project using an agent; created as a class project for PSTAT197A in Fall 2026
 
 ## Contributors
 Stacy Callahan, Lily Nishizawa, Baichuan Peng, Kevin Size Wu
