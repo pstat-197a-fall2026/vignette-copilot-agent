@@ -1,0 +1,11 @@
+PROPOSED PLAN — independent review context for Copilot, not a claim of Copilot output
+
+1. Inspect raw CSV rather than assuming data/ exists at repo root, header names, units, ratings, genres, or timestamps. Current independent inspection is in independent-data-inspection.json.
+2. Separate purchase from positive play. Keep IDs as strings. Trim outer whitespace; aggregate duplicate snapshots by maximum (explicit assumption, because source lacks timestamps). Transform playtime with log1p. Preserve the raw file and its SHA-256. Build sparse user-by-game Matrix.
+3. Item model: cosine between game columns; exclude seed; require at least two shared players; deterministic tie-breaking; honest short/empty outputs. Return score and support.
+4. User model: cosine between rows; exclude self; top 20 positive-similarity neighbors; weighted log-playtime score; exclude all target played games; deterministic ranking and explicit cold-start behavior.
+5. Fixed-seed, random historical holdout for 300 users with >=5 games. Split BEFORE fitting similarities and popularity. Keep every sampled user in metric denominator, including failures (zero recall). Compare to training-only popularity; report Recall@10, Precision@10, NDCG@10, catalog coverage, short-list rates, unknown heldout catalog items. Item metric is single-seed retrieval from retained history, not direct human-judged semantic similarity. Filter known games BEFORE truncating ranking to ten. No tuning on test set.
+6. Reproducible R scripts with Matrix dependency, CLI for both recommenders, real-data checks plus small hand-computable fixtures, saved tables and static plots.
+7. Isolated, explicitly labelled failure demonstrations: invented rating column; purchase/play confusion; test leakage; slicing before exclusion; fabricated performance claims. Do not claim a demonstration was a spontaneous Copilot hallucination. Preserve actual Copilot prompts/responses and distinguish observed errors from constructed examples.
+
+Review checkpoints: planning, data prep, item model, user model, evaluation. Codex can review implementation under user delegation, but must not label its review as a separate human approval.

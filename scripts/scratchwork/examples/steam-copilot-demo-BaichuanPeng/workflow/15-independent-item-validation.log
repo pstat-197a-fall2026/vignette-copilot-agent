@@ -1,0 +1,26 @@
+COMMAND: ['Rscript', 'tests/test_item_item_recommender.R']
+EXIT: 0
+Item-to-item recommender tests passed.
+
+COMMAND: ['Rscript', 'scripts/item_item_recommender.R', '--game', 'Dota 2', '--top-n', '10']
+EXIT: 0
+ rank                recommended_game cosine_similarity shared_users seed_game
+    1 Counter-Strike Global Offensive         0.2506803          627    Dota 2
+    2                 Team Fortress 2         0.1723712          723    Dota 2
+    3                   Left 4 Dead 2         0.1664100          370    Dota 2
+    4                        PAYDAY 2         0.1413175          203    Dota 2
+    5                    Free to Play         0.1337123           29    Dota 2
+    6                        Warframe         0.1314523          230    Dota 2
+    7                        Unturned         0.1140474          365    Dota 2
+    8                     Garry's Mod         0.1132225          288    Dota 2
+    9                        Portal 2         0.1128885          189    Dota 2
+   10                   Borderlands 2         0.1127708          189    Dota 2
+
+COMMAND: ['Rscript', 'scripts/item_item_recommender.R', '--game', 'Dota 2', '--top-n', '1.5']
+EXIT: 1
+Error in recommend_similar_games(arguments$game, top_n = arguments$top_n,  : 
+  top_n must be NULL or a positive whole number.
+Execution halted
+
+EXAMPLE GENERATION
+Saved 30 recommendations across 3 seed games.

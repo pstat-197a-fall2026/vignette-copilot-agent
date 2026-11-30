@@ -1,0 +1,6 @@
+"field","inferred_role","storage_type","non_missing_count","unique_non_missing_values"
+"user_id","User identifier","character",200000,12393
+"game_name","Game title","character",200000,5155
+"behavior","Record action","character",200000,2
+"value","Numeric value; playtime unit unspecified","numeric",200000,1593
+"extra_field","Unexplained source field","character",200000,1

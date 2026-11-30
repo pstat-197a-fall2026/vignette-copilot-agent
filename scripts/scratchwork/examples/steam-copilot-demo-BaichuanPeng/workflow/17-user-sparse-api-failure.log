@@ -1,0 +1,4 @@
+Error in colSums(neighbor_matrix != 0) : 
+  'x' must be an array of at least two dimensions
+Calls: local ... eval -> eval -> eval -> recommend_for_user -> colSums
+Execution halted

@@ -1,0 +1,9 @@
+{
+  "outputs/tables/holdout_split_manifest.csv": "4bb44b405a665ce6bdb1ed4cbe6bbc691a8cf2a013d52ade8322becd62db1699",
+  "outputs/tables/evaluation_aggregate_metrics.csv": "7a7dbd5bbf179997b5b9c5174cf91e95d1cc708503e81075e5953680fae6ae3f",
+  "outputs/tables/evaluation_per_user_metrics.csv": "3038e3abc55f48a190166e0b7c17f9252349f4e728d8d58b93e63def4720487c",
+  "outputs/tables/evaluation_ranked_lists.csv": "b1d9197222c42913fb443e3df6f33eb1144ed84d438340505d538602009da70c",
+  "outputs/tables/item_item_examples.csv": "43cc156c25f86caff7ac0f83334e2ad038191c717cff2419ead9a82b7613b3c0",
+  "outputs/tables/user_item_examples.csv": "6604e860f768e26c054bdf235461f8d9c4dd696b5b2f81b8214cd7233c6fb54e",
+  "data/processed/evaluation_train_user_game_matrix.rds": "9c7f08ca6a6140869eb153e27314ae86cdd74402df5bf470afd15a5c902d0560"
+}

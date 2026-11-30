@@ -1,0 +1,32 @@
+COMMAND: Rscript tests/test_prepare_data.R
+EXIT: 0
+Steam data preparation tests passed.
+
+COMMAND: Rscript tests/test_item_item_recommender.R
+EXIT: 0
+Item-to-item recommender tests passed.
+
+COMMAND: Rscript tests/test_user_item_recommender.R
+EXIT: 0
+User-to-item recommender tests passed.
+
+COMMAND: Rscript tests/test_evaluation.R
+EXIT: 0
+Evaluation and holdout tests passed.
+
+COMMAND: Rscript demonstrations/constructed-failure-demos.R
+EXIT: 0
+CONSTRUCTED DEMONSTRATION 1: invented rating column
+A nonexistent rating column was not invented or silently substituted.
+
+CONSTRUCTED DEMONSTRATION 2: holdout leakage
+Leaked ranking catalog: A, B, C 
+Bad overlap: C 
+Corrected disjoint training catalog: A, B 
+
+CONSTRUCTED DEMONSTRATION 3: truncation-before-exclusion
+Incorrect truncation-before-exclusion may return fewer candidates:  
+Exclusion must occur before top-N: CandidateB 
+
+WORKING DIRECTORY: /Users/baichuan/Documents/Codex/2026-11-30/https-github-com-pstat-197a-fall2026/outputs/vignette-copilot-agent/scripts/scratchwork/examples/steam-copilot-demo-BaichuanPeng
+OVERALL EXIT: 0

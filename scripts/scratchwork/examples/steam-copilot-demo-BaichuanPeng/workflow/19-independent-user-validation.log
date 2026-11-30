@@ -1,0 +1,40 @@
+COMMAND: ['Rscript', 'tests/test_user_item_recommender.R']
+EXIT: 0
+User-to-item recommender tests passed.
+
+COMMAND: ['Rscript', 'scripts/user_item_recommender.R', '--user', '62990992']
+EXIT: 0
+ rank                  recommended_game weighted_score neighbor_support
+    1                 Fallout New Vegas       9.237177               10
+    2         Chivalry Medieval Warfare       8.746429               12
+    3             Mount & Blade Warband       8.047076                9
+    4                     Path of Exile       6.630376                7
+    5              The Binding of Isaac       6.257712               12
+    6 Dark Souls Prepare to Die Edition       6.112001                7
+    7                       Left 4 Dead       6.106644               10
+    8                        Dishonored       5.479151                8
+    9                       War Thunder       5.378583                6
+   10                         Fallout 4       5.368766                5
+ target_history_count positive_neighbor_count target_user
+                  498                      20    62990992
+                  498                      20    62990992
+                  498                      20    62990992
+                  498                      20    62990992
+                  498                      20    62990992
+                  498                      20    62990992
+                  498                      20    62990992
+                  498                      20    62990992
+                  498                      20    62990992
+                  498                      20    62990992
+
+COMMAND: ['Rscript', 'scripts/user_item_recommender.R', '--user', '62990992', '--top-n', '1.5']
+EXIT: 1
+Error in recommend_for_user(arguments$user_id, top_n = arguments$top_n) : 
+  top_n must be a positive whole number.
+Execution halted
+
+COMMAND: ['Rscript', 'scripts/user_item_recommender.R', '--user', 'NONEXISTENT_USER']
+EXIT: 1
+Error in recommend_for_user(arguments$user_id, top_n = arguments$top_n) : 
+  Unknown user: NONEXISTENT_USER
+Execution halted

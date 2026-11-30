@@ -1,0 +1,25 @@
+Data preparation completed.
+Prepared interactions: 70474 
+Sparse matrix: 11350 users x 3598 games; density 0.17257262 %
+Duplicate play keys: 15 
+Duplicate excess rows: 15 
+Outputs written under data/processed/ and outputs/.
+Steam data preparation tests passed.
+
+Verification commands:
+sha256sum data/steam-200k.csv
+2464a568e9b6b007d13d34e2e3a6c8de00e5e7443f4913155f365aaa328c2874  data/steam-200k.csv
+Rscript scripts/prepare_data.R
+Rscript tests/test_prepare_data.R
+
+Generated files:
+data/processed/user_game_interactions.csv
+data/processed/user_game_log1p_matrix.rds
+outputs/figures/behavior_counts.png
+outputs/figures/interaction_activity.png
+outputs/figures/playtime_distribution.png
+outputs/tables/behavior_counts.csv
+outputs/tables/column_profile.csv
+outputs/tables/data_quality_summary.csv
+outputs/tables/interaction_activity_summary.csv
+outputs/tables/playtime_quantiles.csv

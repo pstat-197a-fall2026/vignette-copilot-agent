@@ -1,0 +1,21 @@
+COMMAND: /usr/local/bin/Rscript scripts/run_all.R
+ACTUAL EXIT: 0
+End-to-end example run passed.
+
+
+COMMAND: python3 workflow/independent_evaluation_audit.py
+ACTUAL EXIT: 0
+PASS popularity: 300 users, exact unseen rankings/metrics; recall=0.213114247040699
+PASS item: 300 users, exact unseen rankings/metrics; recall=0.218311420800546
+PASS user: 300 users, exact unseen rankings/metrics; recall=0.198488769785061
+PASS split: 1327 heldout pairs, 69147 training pairs, 3570 training games
+PASS all 900 user/model metric rows, catalog misses, coverage, short/empty rates, and popularity ranking
+
+
+COMMAND: /usr/local/bin/Rscript workflow/independent_matrix_audit.R
+ACTUAL EXIT: 0
+PASS: saved sparse matrix contains exactly training pairs/values; every in-catalog holdout entry is zero.
+PASS: evaluation and public APIs give identical rankings for ten sampled users, both models.
+
+
+PASS: rerun preserved SHA256 of split, all metric/ranking/example CSVs, and training matrix.

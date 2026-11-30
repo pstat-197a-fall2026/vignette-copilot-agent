@@ -1,0 +1,4 @@
+Error in eval(quote({ : 
+  result$recommended_game[result$cosine_similarity == max(result$cosine_similarity)][1] ==  .... is not TRUE
+Calls: local ... eval.parent -> eval -> eval -> eval -> eval -> stopifnot
+Execution halted
