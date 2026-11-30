@@ -1,9 +1,0 @@
-INDEPENDENT REVIEW CHECKLIST
-
-Data: preserve source hash; header=FALSE; five fields; IDs character; check blanks and nonfinite values; distinguish play from purchase; retain only positive play; trim before duplicate aggregation; report counts before/after; do not call values ratings or hours without evidence.
-
-Models: sparse matrix; known input; positive norms; exact cosine on hand-computed fixture; remove seed/self; exclude already-played games before top-N; deterministic ties; score is not probability; zero-overlap output explicit; no fabricated filler games; unknown user explicit.
-
-Evaluation: deduplicate before split; fixed seed and saved split manifest; no heldout pair in training matrix; no test influence on similarity/support/popularity; keep all 300 sampled users in denominator; list unsupported heldout games; do not drop failed users; all methods same holdout and candidate exclusions; precision denominator is ten even when list shorter; NDCG ideal denominator min(10,heldout count); coverage denominator training catalog; historical random split is not temporal.
-
-Evidence: preserve actual prompt text and checkpoints; no fabricated transcript; screenshot stage while it occurs; label intentionally bad examples as constructed; only quote metrics produced by executable evaluation; distinguish original Copilot draft from review fixes and Codex-authored tests/docs.

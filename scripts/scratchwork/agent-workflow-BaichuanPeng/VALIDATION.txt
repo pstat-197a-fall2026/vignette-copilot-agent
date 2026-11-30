@@ -1,0 +1,26 @@
+Independent in-memory review after source-loading fix
+ACTUAL EXIT: 0
+PASS: exact item cosine, minimum shared players, seed exclusion, exclusion before top-N, fractional input rejection.
+PASS: exact user scores, deterministic ties, no self-neighbor, known-game exclusion, sparse-history caveat, no-history and unknown-user handling.
+PASS real user 151603712 : 10 unseen recommendations; first = Borderlands 2 
+PASS real user 62990992 : 10 unseen recommendations; first = Fallout New Vegas 
+PASS real user 11403772 : 10 unseen recommendations; first = Dark Souls Prepare to Die Edition 
+PASS real game Dota 2 : first = Counter-Strike Global Offensive 
+PASS real game Team Fortress 2 : first = Garry's Mod 
+PASS real game The Elder Scrolls V Skyrim : first = Fallout New Vegas 
+PASS: character IDs preserve leading zeros; trim/max duplicate rule; purchase-only user preserved without invented scores.
+PASS: source-safe sibling loading from a different working directory and local environment.
+
+DOCUMENTED EVALUATION REPLAY
+R: R version 4.5.3 (2026-03-11) 
+Seed: 42; eligible users: 2436 ; evaluated users: 100 
+Holdouts: 100 ; retained interactions: 70374 ; training games: 3597 
+Unsupported held-out user-game cases: 1 ; distinct titles: 1 
+Item-to-item: hits=25/100; HitRate@10=0.2500; MRR@10=0.1238; short(1-9)=1; empty=0
+User-to-item: hits=22/100; HitRate@10=0.2200; MRR@10=0.1124; short(1-9)=18; empty=5
+Popularity: hits=25/100; HitRate@10=0.2500; MRR@10=0.1198; short(1-9)=0; empty=0
+Item minus popularity: +0.0000; paired bootstrap 95% CI [-0.0900, 0.0900]
+User minus popularity: -0.0300; paired bootstrap 95% CI [-0.1300, 0.0700]
+Independent evaluation audit: PASS
+
+ACTUAL EXIT: 0
