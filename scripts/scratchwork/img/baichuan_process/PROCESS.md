@@ -6,6 +6,8 @@ The session took place in VS Code's **Agents** window. Prompts 1, 2, and 5 use *
 
 The first-person prompts below were submitted on the project owner's behalf through assistant-operated VS Code. Copilot wrote the implementation; outputs were reviewed and independently checked. Screenshots are actual UI captures, not reconstructed conversations.
 
+The process materials now live in `scripts/scratchwork/img/baichuan_process/`. Paths inside quoted prompts record what was sent during the session.
+
 ## Scope
 
 - `item_to_item.R`: shared data preparation plus item-to-item cosine recommendations.
