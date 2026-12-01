@@ -10,5 +10,8 @@ This vignette explores the use of AI coding agents in data science through the d
 ## Repository contents: an explanation of the directory structure of the repository
 To do
 
+## Vignette Slide Deck
+https://docs.google.com/presentation/d/1s19tpPJq30BPCsjc78gZub7MEwjRK8H7dnpzuFB04Jc/edit?usp=sharing
+
 ## Reference list: 2 or more references to learn more about your topic.
 To do
