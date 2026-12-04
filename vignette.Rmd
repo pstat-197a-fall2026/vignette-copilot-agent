@@ -84,3 +84,71 @@ For Kevin's implementation, we approved R with sparse matrices from `Matrix`, `l
 After approval, we moved on to data preparation only, reviewed that result, then requested each recommender separately, and finally asked for evaluation. This made each change easier to inspect and gave us opportunities to correct assumptions before they affected later stages.
 
 Before moving on, write down the plan's key assumptions and the checks that would convince you each stage worked. In the next section, you will use the approved plan to begin implementation without asking the agent to complete the whole project at once.
+
+# Work in stages
+
+Once the plan is approved, keep each request small enough to review on its own. The Steam project used three implementation stages: prepare the data, build the item-to-item recommender, and build the user-to-item recommender. We reviewed each stage before asking the agent to continue.
+
+## Stage 1: Prepare the data
+
+The source CSV is headerless and contains user IDs, game names, behavior labels, a numeric value, and an extra field. The unit of the numeric value is undocumented, so the project treats it as playtime without calling it hours. We first asked the agent to inspect the data and agree on a preparation plan; only after approval did we request the data-preparation code.
+
+```text
+Implement only the data exploration and preparation stage from our approved plan. Preserve the source CSV, use relative paths, and document the preprocessing decisions. Include checks that confirm the prepared data can be used for both recommendation tasks. Do not implement either recommender yet. Summarize the changes and run the relevant checks, then wait for review.
+```
+
+In the approved preparation, user IDs remain character identifiers, only positive `play` records are used as interactions, repeated user-game pairs are combined using their maximum value, and `log1p` is used to reduce the influence of very large playtime values. The code creates a sparse matrix with users in rows and games in columns, which stores the mostly-zero interaction data efficiently.
+
+From the Steam case folder, run the preparation script and inspect its generated summaries and artifacts:
+
+```sh
+Rscript scripts/prepare_data.R
+```
+
+The prepared interaction table and sparse matrix are saved under `data/processed/`, while data profiles and activity summaries are written under `outputs/`. The script checks, among other things, that user-game pairs are unique, transformed values are valid, and the number of nonzero matrix entries matches the interaction table. Treat these checks as evidence about specific properties of the output, not proof that every modeling choice is correct.
+
+## Stage 2: Build item-to-item recommendations
+
+The first recommender answers: “Given a game, which other games have similar playtime patterns across users?” The implementation compares game columns in the sparse user-game matrix using cosine similarity, excludes the input game, and requires at least two users in common before returning another game's similarity. Its default is up to ten ranked results.
+
+Ask the agent to implement just this function and its focused checks, using the prepared matrix and the approved plan:
+
+```text
+Implement the item-to-item recommender only. It should accept a game name and return up to 10 ranked recommendations based on cosine similarity of playtime patterns. Exclude the input game, report useful evidence for each result, and handle unknown games or insufficient history explicitly. Test multiple games and explain the implementation. Do not change the approved method without explaining why.
+```
+
+Review the returned code and tests, then try a known game from the example:
+
+```sh
+Rscript scripts/item_item_recommender.R "The Elder Scrolls V Skyrim"
+Rscript tests/test_item_item_recommender.R
+```
+
+The results include similarity and shared-user counts, making it easier to question recommendations supported by little data. A good review checks that the input game is absent, results are ranked, and unsupported or unknown inputs do not silently produce misleading output.
+
+## Stage 3: Build user-to-item recommendations
+
+The second recommender answers: “Given a user, what games played by similar users has this person not played?” The implementation compares user rows, selects up to 20 positively similar neighbors, and scores candidate games using both neighbor similarity and transformed playtime. It filters out the target user's already-played games before ranking.
+
+Request this as a separate task so the agent can focus on the user-based logic without changing the item-based method:
+
+```text
+Implement the user-to-item recommender only, following the approved plan. It should accept a character user ID and return up to 10 ranked games that user has not played, using up to 20 similar users. Explain the score and returned fields, handle invalid users or insufficient history explicitly, and test multiple users. Do not change the item-to-item recommender.
+```
+
+Run its test script and try one of the case's example user IDs:
+
+```sh
+Rscript scripts/user_item_recommender.R "62990992"
+Rscript tests/test_user_item_recommender.R
+```
+
+Check that every recommendation is absent from the target user's history and that the score and neighbor information are interpretable. If fewer than the requested number of neighbors or recommendations are available, the case reports that limitation rather than pretending the full list exists.
+
+The fixed example tables for both recommenders can be regenerated after data preparation:
+
+```sh
+Rscript scripts/generate_example_recommendations.R
+```
+
+At each stage, ask the agent to explain the code, review the diff, and run the checks yourself. Continue to the next task only after you can explain what was changed and what the checks establish; later evaluation is a separate stage, not an automatic consequence of producing recommendations.
