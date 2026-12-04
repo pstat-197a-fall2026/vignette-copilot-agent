@@ -54,3 +54,33 @@ If either command fails, resolve the R installation or package setup before cont
 Open Copilot Chat in VS Code and select **Agent** mode. Before asking it to change files, orient yourself to the project folder and the task you want to complete. In the next section, you will begin with a planning prompt and ask the agent to inspect the data and propose an approach before implementation.
 
 Agent mode can read files, suggest or make edits, and request permission to run commands. Review proposed edits and tool requests before approving them. Keep the project goal and data decisions understandable to yourself; you will need to explain and verify the resulting work.
+
+# Plan before coding
+
+Before asking an agent to build a data science project, describe the goal, the data it may use, the desired outputs, and the constraints that matter. Ask it to inspect the project and propose a plan first; do not combine planning and implementation into one broad request.
+
+## Start with a planning prompt
+
+The first prompt established the recommendation tasks, required the agent to inspect the dataset rather than assume its structure, and explicitly asked it not to change code until the plan was reviewed. Here is a shortened version you can adapt:
+
+```text
+I want to build a Steam game recommendation system using the playtime data in this project. The system should include item-to-item recommendations for a selected game and user-to-item recommendations for a selected Steam user.
+
+First inspect the project and dataset. Do not assume column names, data types, or file formats. Summarize the data structure and data-quality concerns, explain how collaborative filtering could be used, and propose a staged implementation and evaluation plan. Identify assumptions or questions that need my decision. Do not create or modify any code yet; wait for my approval.
+```
+
+The full prompt and the later staged requests are recorded in [Kevin's actual workflow prompts](scripts/scratchwork/examples/steam-copilot-demo-KevinWu/workflow/actual-prompts.txt).
+
+## Review the plan before approving it
+
+Read the proposal and check whether it answers the important project questions, not just whether it sounds confident. For this case, we considered how to interpret repeated user-game records, how to represent playtime, what to do with sparse user histories, how to prevent recommendations from including games already played, and how to evaluate recommendations without using held-out data during model development.
+
+Ask the agent to explain uncertain choices or compare reasonable alternatives. Confirm the scope, input and output behavior, data handling, evaluation design, and checks before approving implementation. If the proposal makes an unsupported assumption, ask for evidence from the files or for an explicit question rather than letting that assumption silently become part of the code.
+
+For Kevin's implementation, we approved R with sparse matrices from `Matrix`, `log1p`-transformed playtime, character IDs for users, and maximum values when a user-game pair repeated. These were documented project decisions, not universal rules; the important workflow lesson is to surface and review such decisions before implementation.
+
+## Keep the work staged
+
+After approval, we moved on to data preparation only, reviewed that result, then requested each recommender separately, and finally asked for evaluation. This made each change easier to inspect and gave us opportunities to correct assumptions before they affected later stages.
+
+Before moving on, write down the plan's key assumptions and the checks that would convince you each stage worked. In the next section, you will use the approved plan to begin implementation without asking the agent to complete the whole project at once.
