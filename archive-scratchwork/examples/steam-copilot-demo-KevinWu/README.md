@@ -1,3 +1,6 @@
+# NOTE
+This README is an archived copy and the maintained project and run instructions are at the repository root.
+
 # Steam Game Recommendation Case
 
 This R case prepares Steam playtime data, implements item-to-item and user-to-item
