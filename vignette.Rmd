@@ -71,9 +71,9 @@ First inspect the project and dataset. Do not assume column names, data types, o
 
 The full prompt and the later staged requests are recorded in [our actual workflow prompts](workflow/actual-prompts.txt).
 
-![Screenshot of Copilot's initial project plan, including evaluation suggestions and assumptions to confirm](img/kevin-wu/03-data-findings-and-plan.png)
+![*Screenshot 1: Copilot's initial project plan, including evaluation suggestions and assumptions to confirm*](img/kevin-wu/03-data-findings-and-plan.png)
 
-*Copilot proposes a staged workflow, suggests an interaction-holdout evaluation, and lists assumptions to confirm before writing code.*
+Copilot proposes a staged workflow, suggests an interaction-holdout evaluation, and lists assumptions to confirm before writing code.
 
 ## Review the plan before approving it
 
@@ -175,11 +175,11 @@ Generated code is a proposal to inspect, not a result to trust. Read the changes
 
 During data preparation, the duplicate-pair assertion itself was wrong: it compared a row count with the number of columns returned by `unique()`, triggering a false-positive error message. The interaction table was not shown to contain duplicate pairs; we inspected and corrected the assertion, then reran preparation. A separate numeric comparison also showed why serialized values may need a deliberate floating-point tolerance; a tolerance should reflect the operation being checked, not be widened simply to make a test pass.
 
-![Screenshot of the false-positive duplicate-pair assertion and debugging](img/kevin-wu/04-first-run-validation-error.png)
+![*Screenshot 2: False-positive duplicate-pair assertion and debugging*](img/kevin-wu/04-first-run-validation-error.png)
 
 The item recommender also produced an empty-result edge case because a scalar metadata value did not match the length of the zero-row recommendation table. We used that failure to check how the function behaved when no recommendations were available, then corrected the result construction rather than hiding the empty output.
 
-![Screenshot of the empty-result recommender bug and debugging](img/kevin-wu/08-item-empty-result-debugging.png)
+![*Screenshot 3: Empty-result recommender bug and debugging*](img/kevin-wu/08-item-empty-result-debugging.png)
 
 These examples show why useful checks cover both ordinary results and boundary cases. A passing test is meaningful only if it tests the behavior we care about, and a failure is an opportunity to identify the faulty assumption rather than suppress the warning or error.
 
@@ -191,7 +191,7 @@ Before evaluation, we found that the item-to-item branch selected its top 10 res
 The item-to-item evaluation takes the top 10 before excluding games already in the user's retained history, which can leave fewer than 10 eligible recommendations. Retrieve the full supported ranking, exclude retained games, and then take the first 10. Preserve the original retrieved ranks, keep the split and model defaults unchanged, and rerun the relevant checks.
 ```
 
-![Screenshot of the evaluation filtering correction request](img/kevin-wu/11-evaluation-review-and-correction.png)
+![*Screenshot 4: Evaluation filtering correction request*](img/kevin-wu/11-evaluation-review-and-correction.png)
 
 This feedback identifies the observed issue, the intended behavior, and what must remain unchanged. After the correction, we checked the implementation and artifacts and reproduced the pipeline in a fresh R process rather than relying only on the agent's claim that the fix worked. The full sequence and follow-up are preserved in [our actual workflow prompts](workflow/actual-prompts.txt).
 
