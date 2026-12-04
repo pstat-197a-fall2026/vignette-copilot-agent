@@ -1,1 +1,56 @@
+---
+title: "Vibe Coding a Data Science Workflow"
+subtitle: "Collaborating with an AI coding agent in VS Code"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+---
 
+# Learning goals and setup
+
+In this vignette, you will follow a real data science project as a team collaborates with an AI coding agent. The example is a Steam game recommendation system, but the focus is on how to guide, review, and verify an agent's work—not on treating generated code as automatically correct.
+
+By the end, you should be able to:
+
+- Give an agent a clear project goal, relevant context, and constraints.
+- Break a large coding task into smaller stages and review the plan before
+  implementation.
+- Inspect generated changes, run checks, and give specific feedback when
+  something is wrong.
+- Explain why human review and independent verification matter in a data
+  science workflow.
+
+## The example project
+
+The project uses Steam playtime records to build two recommenders:
+
+1. **Item-to-item:** given a game, rank other games based on similarities in
+   users' playtime patterns.
+2. **User-to-item:** given a user, recommend games played by similar users that
+   the target user has not played.
+
+The agent helps implement and evaluate these methods, while the human collaborator remains responsible for decisions about the data, the code, and the conclusions. The dataset is a historical snapshot; it does not document the unit of its playtime values, so this vignette does not describe them as hours.
+
+## What you need
+
+- **Visual Studio Code** and access to GitHub Copilot Chat with Agent mode. Interface labels and availability can vary by installation or account.
+- **R** and the **Matrix** package. The Steam case uses `Matrix` for sparse user-game data; it does not require access to the Steam API.
+- A local copy of this repository, including the example data and scripts.
+
+The Steam case currently lives in `scripts/scratchwork/examples/steam-copilot-demo-KevinWu/`. Open that folder as the project in VS Code: its scripts use paths relative to that directory. The source dataset is in its `data/` folder, and the complete reproduction script is `scripts/run_all.R`.
+
+To check that R and the required package are available, open a terminal in the Steam case folder and run:
+
+```sh
+Rscript --version
+Rscript -e "packageVersion('Matrix')"
+```
+
+If either command fails, resolve the R installation or package setup before continuing.
+
+## Open the agent and stay in control
+
+Open Copilot Chat in VS Code and select **Agent** mode. Before asking it to change files, orient yourself to the project folder and the task you want to complete. In the next section, you will begin with a planning prompt and ask the agent to inspect the data and propose an approach before implementation.
+
+Agent mode can read files, suggest or make edits, and request permission to run commands. Review proposed edits and tool requests before approving them. Keep the project goal and data decisions understandable to yourself; you will need to explain and verify the resulting work.
