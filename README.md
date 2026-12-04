@@ -16,7 +16,8 @@ This vignette explores the use of AI coding agents in data science through the d
 - `img/kevin-wu/`: Screenshots documenting the planning, implementation, debugging, and evaluation workflow.
 - `workflow/`: The prompts used in the case and the group's original workflow instructions.
 - `archive-scratchwork/`: Archived exploratory work; not needed to run the primary vignette.
-- `vignette.Rmd`: The primary step-by-step teaching document.
+- `vignette.html`: The rendered primary step-by-step teaching document.
+- `vignette.Rmd`: The teaching document's editable source.
 - `vignette-copilot-agent.Rproj`: RStudio project file.
 
 ## Use
