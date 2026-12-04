@@ -159,9 +159,9 @@ Generated code is a proposal to inspect, not a result to trust. Read the changes
 
 ## Debug from evidence
 
-During data preparation, a duplicate-pair validation check initially counted columns instead of rows. The check failed, prompting us to inspect what it was measuring and correct the comparison. A separate numeric comparison also showed why serialized values may need a deliberate floating-point tolerance; a tolerance should reflect the operation being checked, not be widened simply to make a test pass.
+During data preparation, the duplicate-pair assertion itself was wrong: it compared a row count with the number of columns returned by `unique()`, triggering a false-positive error message. The interaction table was not shown to contain duplicate pairs; we inspected and corrected the assertion, then reran preparation. A separate numeric comparison also showed why serialized values may need a deliberate floating-point tolerance; a tolerance should reflect the operation being checked, not be widened simply to make a test pass.
 
-![Screenshot of the first-run duplicate-pair validation failure and its correction](scripts/scratchwork/img/kevin-wu/04-first-run-validation-error.png)
+![Screenshot of the false-positive duplicate-pair assertion and debugging](scripts/scratchwork/img/kevin-wu/04-first-run-validation-error.png)
 
 The item recommender also produced an empty-result edge case because a scalar metadata value did not match the length of the zero-row recommendation table. We used that failure to check how the function behaved when no recommendations were available, then corrected the result construction rather than hiding the empty output.
 
