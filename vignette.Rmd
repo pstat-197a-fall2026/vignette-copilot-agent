@@ -69,7 +69,7 @@ I want to build a Steam game recommendation system using the playtime data in th
 First inspect the project and dataset. Do not assume column names, data types, or file formats. Summarize the data structure and data-quality concerns, explain how collaborative filtering could be used, and propose a staged implementation and evaluation plan. Identify assumptions or questions that need my decision. Do not create or modify any code yet; wait for my approval.
 ```
 
-The full prompt and the later staged requests are recorded in [our actual workflow prompts](workflow/actual-prompts.txt).
+The full prompt and the later staged requests are recorded in [our actual workflow prompts](./workflow/actual-prompts.txt).
 
 ![*Screenshot 1: Copilot's initial project plan, including evaluation suggestions and assumptions to confirm*](img/kevin-wu/03-data-findings-and-plan.png)
 
@@ -193,7 +193,7 @@ The item-to-item evaluation takes the top 10 before excluding games already in t
 
 ![*Screenshot 4: Evaluation filtering correction request*](img/kevin-wu/11-evaluation-review-and-correction.png)
 
-This feedback identifies the observed issue, the intended behavior, and what must remain unchanged. After the correction, we checked the implementation and artifacts and reproduced the pipeline in a fresh R process rather than relying only on the agent's claim that the fix worked. The full sequence and follow-up are preserved in [our actual workflow prompts](workflow/actual-prompts.txt).
+This feedback identifies the observed issue, the intended behavior, and what must remain unchanged. After the correction, we checked the implementation and artifacts and reproduced the pipeline in a fresh R process rather than relying only on the agent's claim that the fix worked. The full sequence and follow-up are preserved in [our actual workflow prompts](./workflow/actual-prompts.txt).
 
 # Evaluate and reflect
 
