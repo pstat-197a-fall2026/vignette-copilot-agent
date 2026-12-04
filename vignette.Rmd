@@ -38,9 +38,9 @@ The agent helps implement and evaluate these methods, while the human collaborat
 - **R** and the **Matrix** package. The Steam case uses `Matrix` for sparse user-game data; it does not require access to the Steam API.
 - A local copy of this repository, including the example data and scripts.
 
-The Steam case currently lives in `scripts/scratchwork/examples/steam-copilot-demo-KevinWu/`. Open that folder as the project in VS Code: its scripts use paths relative to that directory. The source dataset is in its `data/` folder, and the complete reproduction script is `scripts/run_all.R`.
+The runnable Steam case now lives at the repository root. Open this repository folder in VS Code so the scripts can resolve their root-relative paths; the source dataset is in `data/`, and the complete reproduction script is `scripts/run_all.R`.
 
-To check that R and the required package are available, open a terminal in the Steam case folder and run:
+To check that R and the required package are available, open a terminal in the repository root and run:
 
 ```sh
 Rscript --version
@@ -69,9 +69,9 @@ I want to build a Steam game recommendation system using the playtime data in th
 First inspect the project and dataset. Do not assume column names, data types, or file formats. Summarize the data structure and data-quality concerns, explain how collaborative filtering could be used, and propose a staged implementation and evaluation plan. Identify assumptions or questions that need my decision. Do not create or modify any code yet; wait for my approval.
 ```
 
-The full prompt and the later staged requests are recorded in [Kevin's actual workflow prompts](scripts/scratchwork/examples/steam-copilot-demo-KevinWu/workflow/actual-prompts.txt).
+The full prompt and the later staged requests are recorded in [our actual workflow prompts](workflow/actual-prompts.txt).
 
-![Screenshot of Copilot's initial project plan, including evaluation suggestions and assumptions to confirm](scripts/scratchwork/img/kevin-wu/03-data-findings-and-plan.png)
+![Screenshot of Copilot's initial project plan, including evaluation suggestions and assumptions to confirm](img/kevin-wu/03-data-findings-and-plan.png)
 
 *Copilot proposes a staged workflow, suggests an interaction-holdout evaluation, and lists assumptions to confirm before writing code.*
 
@@ -103,7 +103,7 @@ Implement only the data exploration and preparation stage from our approved plan
 
 In the approved preparation, user IDs remain character identifiers, only positive `play` records are used as interactions, repeated user-game pairs are combined using their maximum value, and `log1p` is used to reduce the influence of very large playtime values. The code creates a sparse matrix with users in rows and games in columns, which stores the mostly-zero interaction data efficiently.
 
-From the Steam case folder, run the preparation script and inspect its generated summaries and artifacts:
+From the repository root, run the preparation script and inspect its generated summaries and artifacts:
 
 ```sh
 Rscript scripts/prepare_data.R
@@ -175,11 +175,11 @@ Generated code is a proposal to inspect, not a result to trust. Read the changes
 
 During data preparation, the duplicate-pair assertion itself was wrong: it compared a row count with the number of columns returned by `unique()`, triggering a false-positive error message. The interaction table was not shown to contain duplicate pairs; we inspected and corrected the assertion, then reran preparation. A separate numeric comparison also showed why serialized values may need a deliberate floating-point tolerance; a tolerance should reflect the operation being checked, not be widened simply to make a test pass.
 
-![Screenshot of the false-positive duplicate-pair assertion and debugging](scripts/scratchwork/img/kevin-wu/04-first-run-validation-error.png)
+![Screenshot of the false-positive duplicate-pair assertion and debugging](img/kevin-wu/04-first-run-validation-error.png)
 
 The item recommender also produced an empty-result edge case because a scalar metadata value did not match the length of the zero-row recommendation table. We used that failure to check how the function behaved when no recommendations were available, then corrected the result construction rather than hiding the empty output.
 
-![Screenshot of the empty-result recommender bug and debugging](scripts/scratchwork/img/kevin-wu/08-item-empty-result-debugging.png)
+![Screenshot of the empty-result recommender bug and debugging](img/kevin-wu/08-item-empty-result-debugging.png)
 
 These examples show why useful checks cover both ordinary results and boundary cases. A passing test is meaningful only if it tests the behavior we care about, and a failure is an opportunity to identify the faulty assumption rather than suppress the warning or error.
 
@@ -191,9 +191,9 @@ Before evaluation, we found that the item-to-item branch selected its top 10 res
 The item-to-item evaluation takes the top 10 before excluding games already in the user's retained history, which can leave fewer than 10 eligible recommendations. Retrieve the full supported ranking, exclude retained games, and then take the first 10. Preserve the original retrieved ranks, keep the split and model defaults unchanged, and rerun the relevant checks.
 ```
 
-![Screenshot of the evaluation filtering correction request](scripts/scratchwork/img/kevin-wu/11-evaluation-review-and-correction.png)
+![Screenshot of the evaluation filtering correction request](img/kevin-wu/11-evaluation-review-and-correction.png)
 
-This feedback identifies the observed issue, the intended behavior, and what must remain unchanged. After the correction, we checked the implementation and artifacts and reproduced the pipeline in a fresh R process rather than relying only on the agent's claim that the fix worked. The full sequence and follow-up are preserved in [our actual workflow prompts](scripts/scratchwork/examples/steam-copilot-demo-KevinWu/workflow/actual-prompts.txt).
+This feedback identifies the observed issue, the intended behavior, and what must remain unchanged. After the correction, we checked the implementation and artifacts and reproduced the pipeline in a fresh R process rather than relying only on the agent's claim that the fix worked. The full sequence and follow-up are preserved in [our actual workflow prompts](workflow/actual-prompts.txt).
 
 # Evaluate and reflect
 
@@ -207,7 +207,7 @@ The popularity baseline ranks games by the number of distinct users who played t
 
 There is an important difference between the two collaborative-filtering evaluation tasks. User-to-item recommendations use each user's retained history and the model's fixed 20-neighbor setting. The item-to-item result is a **single-seed retrieval**: one supported game is selected from each user's retained history, and the recommender finds similar games from that seed. For both methods, known retained games are excluded before taking the final ten recommendations.
 
-To reproduce the evaluation, run this from the Steam case folder:
+To reproduce the evaluation, run this from the repository root:
 
 ```sh
 Rscript scripts/evaluate_recommenders.R
