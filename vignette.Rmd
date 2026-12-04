@@ -203,7 +203,7 @@ Producing recommendations does not show whether they are useful. To check how we
 
 Using random seed 42, we sampled 300 users with at least five observed games and held out about 20% of each sampled user's games, leaving at least two games in training. Similarities, item support, neighbor profiles, and popularity counts were computed from training data only. We evaluated all three methods on the same users and excluded each user's retained games from recommendation candidates.
 
-The popularity baseline ranks games by the number of distinct users who played them in the training data. It is a useful reference because it asks whether personalized methods do better than recommending generally popular games. We measured **Recall@10**, the fraction of a user's held-out games that appeared in the ten recommendations; **NDCG@10**, which also rewards placing held-out games nearer the top; and **catalog coverage**, the fraction of training-catalog games recommended at least once across users.
+The popularity baseline ranks games by the number of distinct users who played them in the training data. It is a useful reference because it asks whether personalized methods do better than recommending generally popular games. We measured **Recall\@10**, the fraction of a user's held-out games that appeared in the ten recommendations; **NDCG\@10**, which also rewards placing held-out games nearer the top; and **catalog coverage**, the fraction of training-catalog games recommended at least once across users.
 
 There is an important difference between the two collaborative-filtering evaluation tasks. User-to-item recommendations use each user's retained history and the model's fixed 20-neighbor setting. The item-to-item result is a **single-seed retrieval**: one supported game is selected from each user's retained history, and the recommender finds similar games from that seed. For both methods, known retained games are excluded before taking the final ten recommendations.
 
@@ -215,9 +215,9 @@ Rscript scripts/evaluate_recommenders.R
 
 ## What the results show
 
-On this split, the popularity baseline had the highest Recall@10 and NDCG@10. User-to-item was close to popularity on NDCG@10 and had higher catalog coverage. Item-to-item single-seed retrieval had lower ranking metrics than the other methods, but it recommended the broadest range of games. Coverage measures breadth, not whether those additional games were relevant.
+On this split, the popularity baseline had the highest Recall\@10 and NDCG\@10. User-to-item was close to popularity on NDCG\@10 and had higher catalog coverage. Item-to-item single-seed retrieval had lower ranking metrics than the other methods, but it recommended the broadest range of games. Coverage measures breadth, not whether those additional games were relevant.
 
-| Method | Recall@10 | NDCG@10 | Catalog coverage | Users with fewer than 10 results |
+| Method | Recall\@10 | NDCG\@10 | Catalog coverage | Users with fewer than 10 results |
 |---|---:|---:|---:|---:|
 | Item-to-item (single seed) | 0.166 | 0.111 | 25.4% | 7 |
 | User-to-item (K = 20) | 0.181 | 0.176 | 14.3% | 93 |
